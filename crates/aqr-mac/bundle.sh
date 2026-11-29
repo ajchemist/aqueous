@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds Aqueous.app (aqr-mac and aqr, the dist profile) and Aqueous.zip in target/dist:
+# Builds Aqueous.app (aqr-mac and aqr, the dist profile, and its Quick Look extension) and
+# Aqueous.zip in target/dist:
 #
 #   crates/aqr-mac/bundle.sh [--no-build] [--universal]
 #
@@ -22,7 +23,7 @@ dist=$root/target/dist
 if [ "$universal" = 1 ]; then
     targets="aarch64-apple-darwin x86_64-apple-darwin"
     if [ "$build" = 1 ]; then
-        for t in $targets; do cargo build --profile dist --target "$t" -p aqr -p aqr-mac; done
+        for t in $targets; do cargo build --profile dist --target "$t" -p aqr -p aqr-mac -p aqr-ql; done
     fi
     mkdir -p "$dist/universal"
     for b in aqr aqr-mac; do
@@ -31,7 +32,7 @@ if [ "$universal" = 1 ]; then
     done
     bin=$dist/universal
 else
-    [ "$build" = 1 ] && cargo build --profile dist -p aqr -p aqr-mac
+    [ "$build" = 1 ] && cargo build --profile dist -p aqr -p aqr-mac -p aqr-ql
     bin=$dist
 fi
 # (aqr's version, crates/aqr-version; Info.plist takes only its numbers: 0.0.20261031 of
@@ -48,10 +49,29 @@ cp "$here/droplet.icns" "$here"/icons/*.icns "$app/Contents/Resources/"
 # (the .strings of each language: Finder's names of the types and the services, by aqr-l10n's
 # catalogs; the app's own messages are in its binary)
 cargo run -q -p aqr-l10n -- lproj "$app/Contents/Resources"
+# Quick Look of .aqr files (quicklook/): its view in Swift, the tree and the texts of aqr-ql
+# linked in (libaqr_ql.a), as the sandbox Quick Look requires of an extension hides the app's aqr
+ext=$app/Contents/PlugIns/AqueousPreview.appex
+mkdir -p "$ext/Contents/MacOS"
+sed "s/@VERSION@/$version/g" "$here/quicklook/Info.plist" > "$ext/Contents/Info.plist"
+preview() { # TARGET LIBDIR OUT
+    swiftc -O -module-name AqueousPreview -target "$1" -import-objc-header "$here/quicklook/aqr_ql.h" \
+        -framework QuickLookUI -framework Cocoa -Xlinker -e -Xlinker _NSExtensionMain -Xlinker -dead_strip \
+        "$here/quicklook/PreviewViewController.swift" -L"$2" -laqr_ql -o "$3"
+}
+if [ "$universal" = 1 ]; then
+    preview arm64-apple-macos11.0 "$root/target/aarch64-apple-darwin/dist" "$dist/universal/preview-arm64"
+    preview x86_64-apple-macos11.0 "$root/target/x86_64-apple-darwin/dist" "$dist/universal/preview-x86_64"
+    lipo -create -output "$ext/Contents/MacOS/AqueousPreview" "$dist/universal/preview-arm64" "$dist/universal/preview-x86_64"
+else
+    preview "$(uname -m)-apple-macos11.0" "$bin" "$ext/Contents/MacOS/AqueousPreview"
+fi
+strip -x "$ext/Contents/MacOS/AqueousPreview"
+codesign --force --sign - --entitlements "$here/quicklook/entitlements.plist" "$ext"
 codesign --force --sign - "$app/Contents/MacOS/aqr"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
 rm -f "$dist/Aqueous.zip"
 # (ditto, as Finder's Compress: the bundle as one folder, its attributes kept)
 ditto -c -k --keepParent "$app" "$dist/Aqueous.zip"
-ls -l "$app/Contents/MacOS" "$dist/Aqueous.zip"
+ls -l "$app/Contents/MacOS" "$ext/Contents/MacOS" "$dist/Aqueous.zip"

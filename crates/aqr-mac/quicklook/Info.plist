@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleDisplayName</key><string>Aqueous Preview</string>
+  <key>CFBundleExecutable</key><string>AqueousPreview</string>
+  <key>CFBundleIdentifier</key><string>org.mearie.aqueous.preview</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleName</key><string>AqueousPreview</string>
+  <key>CFBundlePackageType</key><string>XPC!</string>
+  <key>CFBundleShortVersionString</key><string>@VERSION@</string>
+  <key>CFBundleVersion</key><string>@VERSION@</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>NSExtension</key><dict>
+    <key>NSExtensionPointIdentifier</key><string>com.apple.quicklook.preview</string>
+    <key>NSExtensionPrincipalClass</key><string>PreviewViewController</string>
+    <key>NSExtensionAttributes</key><dict>
+      <key>QLIsDataBasedPreview</key><false/>
+      <key>QLSupportedContentTypes</key><array><string>org.mearie.aqr</string></array>
+      <key>QLSupportsSearchableItems</key><false/>
+    </dict>
+  </dict>
+</dict></plist>

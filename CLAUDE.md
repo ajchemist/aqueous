@@ -51,7 +51,10 @@ Aqueous: an archive format and archiver, `aqr`, built around lossless recompress
     of each section, so that the SFX stub carries only its `sfx`), and what the systems read of
     them: Windows' string table, the bundle's `.lproj/*.strings`.
   - `aqr-mac` — Finder's services, `.aqr` files opened and their progress in Finder over
-    `aqr --ipc` (macOS); `bundle.sh` makes `target/dist/Aqueous.app` and its zip.
+    `aqr --ipc` (macOS); `bundle.sh` makes `target/dist/Aqueous.app` and its zip, with
+    the Quick Look extension of `quicklook/` (Swift).
+  - `aqr-ql` — what an archive holds, for aqr-mac's Quick Look extension (which cannot run
+    `aqr`): its tree sorted and summed, and its texts (aqr-l10n's), of C calls (a staticlib).
   - `aqr-formula` — entry formulas as recompressors declare them (`Formula`, `Node`, `Apply`,
     `Module` and its plan), with what they need to make them: the spill `store` of large
     buffers, `patch`es, the `probe` of whether recompressing pays (the archive encoder behind

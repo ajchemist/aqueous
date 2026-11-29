@@ -186,6 +186,20 @@ no_versions_info = "aqr -j로 압축 파일을 갱신하거나 Finder의 '{name_
 one_archive = "압축 파일을 하나만 고르세요"
 one_archive_info = "'{service}' 메뉴는 .aqr 파일 하나에만 쓸 수 있습니다."
 
+[quicklook]
+name = "이름"
+items = "항목"
+size = "크기"
+modified = "수정일"
+items_n = { other = "{n}개" }
+files = { other = "파일 {n}개" }
+folders = { other = "폴더 {n}개" }
+links = { other = "링크 {n}개" }
+sizes = "원본 {size}, 아카이브 {archive} (원본의 {share})"
+no_sizes = "아카이브 {archive} · 네트워크 볼륨이라 파일 크기는 생략했습니다"
+encrypted = "암호가 걸린 압축 파일입니다. 목록을 보려면 암호가 필요합니다."
+could_not_list = "목록을 읽지 못했습니다: {error}"
+
 [services]
 compress = "Aqueous로 압축"
 compress_passphrase = "Aqueous로 암호를 걸어 압축…"

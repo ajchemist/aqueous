@@ -209,6 +209,24 @@ no_versions_info = "A version is named when an archive is updated with aqr -j, o
 one_archive = "Choose one archive"
 one_archive_info = "\"{service}\" takes a single .aqr file."
 
+# aqr-mac's Quick Look of an archive (aqr-ql): the columns of its list and the line over it.
+[quicklook]
+name = "Name"
+items = "Items"
+size = "Size"
+modified = "Date Modified"
+# Of a folder: the files under it.
+items_n = { one = "{n} item", other = "{n} items" }
+files = { one = "{n} file", other = "{n} files" }
+folders = { one = "{n} folder", other = "{n} folders" }
+links = { one = "{n} link", other = "{n} links" }
+# The files' bytes and the archive's, the share of these in those (`aqr_l10n::percent`).
+sizes = "{size} originally, {archive} archived ({share})"
+# Of a network volume (SMB), whose files' sizes are not read: they take most of the archive.
+no_sizes = "{archive} archived; the files' sizes are left out on a network volume"
+encrypted = "The archive is encrypted; its list takes the passphrase."
+could_not_list = "Could not list it: {error}"
+
 # Finder's services (Info.plist's NSServices, by ServicesMenu.strings).
 [services]
 compress = "Compress with Aqueous"

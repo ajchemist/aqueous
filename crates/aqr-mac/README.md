@@ -49,6 +49,17 @@ Aqueous is distributed as `Aqueous.zip`, holding `Aqueous.app` (`aqr-mac` and `a
   an output that is there already. A passphrase is asked for in an alert with a secure field
   (typed twice, to choose one, until both match), again where it was wrong; an encrypted
   archive asks on its own. Cancelling it stops the job without an error alert.
+- Quick Look (the space bar in Finder) shows what an `.aqr` archive holds: its tree in an
+  outline view (folders first, then by name; a folder's count of files, the size and the date
+  modified of each), under a line of the counts and of the archive's bytes against the files'.
+  It is an extension in the bundle, `Contents/PlugIns/AqueousPreview.appex` (`quicklook/`: its
+  view in Swift, `-import-objc-header aqr_ql.h`), which reads the archive in the process by
+  crates/aqr-ql, linked in as a static library: the sandbox Quick Look requires of it hides the
+  app's `aqr`. The tree is of the metadata blocks alone, quick (64 GB on a network volume: 2 s); the files'
+  sizes take their formula blocks too, so they are read only of a local volume (the same archive
+  there: 450 s), the column of them hidden otherwise. The outline view draws the rows it
+  shows alone: the whole tree is there (38,744 rows opened at once: 0.1 s). Encrypted archives
+  say so, their tree taking the passphrase.
 
 - The texts are in the user's language (aqr-l10n: English, Korean; the app's own language in
   System Settings, else the system's). Those Finder shows (the services, the types' names) are
@@ -63,4 +74,3 @@ Left:
 - A `.dmg` to drag the app to Applications from.
 - Compressing what is dropped on the app's icon (a document type of `public.item`, which would
   put Aqueous in every file's "Open With").
-- Quick Look of what an archive holds.

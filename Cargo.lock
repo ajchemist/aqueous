@@ -1740,6 +1740,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "aqr-ql"
+version = "0.1.0"
+dependencies = [
+ "aqr-archive",
+ "aqr-l10n",
+ "memmap2",
+]
+
+[[package]]
 name = "aqr-rar"
 version = "0.1.0"
 dependencies = [
